@@ -54,7 +54,10 @@ if __name__ == "__main__":
     images = []
     for frame in frames:
         level = int(frame.split("/")[1].split("_")[0].removesuffix("m"))        # [m]
-        with PIL.Image.open(frame) as iObj:
+        with PIL.Image.open(
+            frame,
+            mode = "r",
+        ) as iObj:
             image = iObj.convert("RGB")
         draw = PIL.ImageDraw.Draw(image)
         draw.text(
