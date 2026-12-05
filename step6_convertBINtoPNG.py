@@ -90,7 +90,7 @@ if __name__ == "__main__":
                 data = numpy.fromfile(
                     bName,
                     dtype = numpy.int8,
-                ).astype(numpy.uint8).reshape(ny // scale, nx // scale, 1)
+                ).astype(numpy.uint8).reshape((ny // scale, nx // scale, 1))
 
                 # Make PNG ...
                 src = pyguymer3.image.makePng(
@@ -140,7 +140,7 @@ if __name__ == "__main__":
                 data = numpy.fromfile(
                     bName,
                     dtype = numpy.float32,
-                ).reshape(ny // scale, nx // scale, 1)
+                ).reshape((ny // scale, nx // scale, 1))
 
                 # Scale data from 0 to 255, mapping it from 0 m to 1,300 m ...
                 data = 255.0 * (data / 1300.0)
