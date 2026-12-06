@@ -1,6 +1,6 @@
 PROGRAM main
     ! Import standard modules ...
-    USE ISO_FORTRAN_ENV
+    USE, INTRINSIC :: ISO_FORTRAN_ENV
 
     ! Import my modules ...
     USE mod_funcs,          ONLY:   saveShrunkFlood
@@ -92,7 +92,7 @@ PROGRAM main
             FLUSH(unit = ERROR_UNIT)
             STOP
         END IF
-        WRITE(fmt = '(a)', unit = funit) "iteration,pixels allowed"
+        WRITE(fmt = "(a)", unit = funit) "iteration,pixels allowed"
         FLUSH(unit = funit)
         DO iIter = LBOUND(tot, dim = 1, kind = INT64), UBOUND(tot, dim = 1, kind = INT64), 1_INT64
             IF(tot(iIter) == 0_INT64)THEN
@@ -101,7 +101,7 @@ PROGRAM main
             WRITE(fmt = '(i3, ",", i9)', unit = funit) iIter, tot(iIter)
             FLUSH(unit = funit)
         END DO
-        CLOSE(unit = funit)
+        CLOSE(UNIT = funit)
         DEALLOCATE(tot)
 
         ! Create file name and save shrunk final flood ...

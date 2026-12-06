@@ -1,9 +1,16 @@
 MODULE mod_funcs
+    IMPLICIT NONE
+
+    PRIVATE
+
+    PUBLIC saveArray,                                                           &
+        saveShrunkFlood
+
     CONTAINS
 
     SUBROUTINE saveArray(nx, ny, shrunkAtRisk, shrunkFlooded, imageName)
         ! Import standard modules ...
-        USE ISO_FORTRAN_ENV
+        USE, INTRINSIC :: ISO_FORTRAN_ENV
 
         ! Import my modules ...
         USE mod_safe,       ONLY:   sub_allocate_array,                         &
@@ -12,11 +19,11 @@ MODULE mod_funcs
         IMPLICIT NONE
 
         ! Declare inputs/outputs ...
-        INTEGER(kind = INT64), INTENT(in)                                       :: nx
-        INTEGER(kind = INT64), INTENT(in)                                       :: ny
-        REAL(kind = REAL32), DIMENSION(nx, ny), INTENT(in)                      :: shrunkAtRisk
-        REAL(kind = REAL32), DIMENSION(nx, ny), INTENT(in)                      :: shrunkFlooded
-        CHARACTER(len = *), INTENT(in)                                          :: imageName
+        INTEGER(kind = INT64), INTENT(IN)                                       :: nx
+        INTEGER(kind = INT64), INTENT(IN)                                       :: ny
+        REAL(kind = REAL32), DIMENSION(nx, ny), INTENT(IN)                      :: shrunkAtRisk
+        REAL(kind = REAL32), DIMENSION(nx, ny), INTENT(IN)                      :: shrunkFlooded
+        CHARACTER(len = *), INTENT(IN)                                          :: imageName
 
         ! Declare internal variables ...
         INTEGER(kind = INT8), ALLOCATABLE, DIMENSION(:, :)                      :: shrunkImage
@@ -63,7 +70,7 @@ MODULE mod_funcs
 
     SUBROUTINE saveShrunkFlood(nx, ny, atRisk, flooded, imageScale, imageName)
         ! Import standard modules ...
-        USE ISO_FORTRAN_ENV
+        USE, INTRINSIC :: ISO_FORTRAN_ENV
 
         ! Import my modules ...
         USE mod_safe,       ONLY:   sub_allocate_array,                         &
@@ -72,12 +79,12 @@ MODULE mod_funcs
         IMPLICIT NONE
 
         ! Declare inputs/outputs ...
-        INTEGER(kind = INT64), INTENT(in)                                       :: nx
-        INTEGER(kind = INT64), INTENT(in)                                       :: ny
-        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(in)                     :: atRisk
-        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(in)                     :: flooded
-        INTEGER(kind = INT64), INTENT(in)                                       :: imageScale
-        CHARACTER(len = *), INTENT(in)                                          :: imageName
+        INTEGER(kind = INT64), INTENT(IN)                                       :: nx
+        INTEGER(kind = INT64), INTENT(IN)                                       :: ny
+        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(IN)                     :: atRisk
+        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(IN)                     :: flooded
+        INTEGER(kind = INT64), INTENT(IN)                                       :: imageScale
+        CHARACTER(len = *), INTENT(IN)                                          :: imageName
 
         ! Declare variables ...
         REAL(kind = REAL32), ALLOCATABLE, DIMENSION(:, :)                       :: shrunkAtRisk
